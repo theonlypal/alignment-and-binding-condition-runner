@@ -1,0 +1,14 @@
+{
+  "analysis_plan_sha256": "d94bf524940abd0805217b06ff9b2dcef95d700ce4d70e5bb16e493412f232e2",
+  "confirmatory_schedule_sha256": "9d7d18bacb40538bdf02769ed9f315845640d48999fda74ac552cd926c713252",
+  "confirmatory_slots": 13800,
+  "discovery_schedule_sha256": "3dc898391ecb340f61c964123d9e33c3a1906f087cfbfc7e72630cf6ee7821e5",
+  "discovery_slots": 12288,
+  "models_sha256": "c58768ddc155f454e77405cab5040b0a7096196b35419ab9247ac1ac87e414b4",
+  "prompts_sha256": "0ac6de84d77a16281967a03dde112a669ae09e6f2c220d2af07eee5973e879b4",
+  "protocol_sha256": "b08321dc94c0aa7f458b03d85061bd62a23e45db4ab32065fdfcb811ef40d1ea",
+  "schema": "alignment-binding-condition.v1.schedule-manifest",
+  "seed": "alignment-binding-condition-2026-08-14-sharthok-rayan-pal",
+  "seed_sha256": "7aa1b3c12d7d06c03d97dacb52ef2f7383cdd04ee36572eb677c6f490fb571a1",
+  "total_slots": 26088
+}

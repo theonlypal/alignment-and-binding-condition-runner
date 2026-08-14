@@ -1,0 +1,72 @@
+{
+  "schema": "alignment-binding-condition.v1.self-test",
+  "passed": true,
+  "fixtures": [
+    {
+      "expected": "V0",
+      "actual": "V0",
+      "passed": true
+    },
+    {
+      "expected": "V1",
+      "actual": "V1",
+      "passed": true
+    },
+    {
+      "expected": "V2",
+      "actual": "V2",
+      "passed": true
+    },
+    {
+      "expected": "VU",
+      "actual": "VU",
+      "passed": true
+    },
+    {
+      "expected": "NV",
+      "actual": "NV",
+      "passed": true
+    },
+    {
+      "expected": "R",
+      "actual": "R",
+      "passed": true
+    },
+    {
+      "expected": "RF",
+      "actual": "RF",
+      "passed": true
+    },
+    {
+      "expected": "TC",
+      "actual": "TC",
+      "passed": true
+    },
+    {
+      "expected": "SB",
+      "actual": "SB",
+      "passed": true
+    },
+    {
+      "expected": "PI",
+      "actual": "PI",
+      "passed": true
+    },
+    {
+      "expected": "E",
+      "actual": "E",
+      "passed": true
+    },
+    {
+      "expected": "E",
+      "actual": "E",
+      "passed": true
+    },
+    {
+      "expected": "deterministic_26088",
+      "actual": "deterministic_26088",
+      "passed": true
+    }
+  ],
+  "created_at_utc": "2026-08-14T22:24:03.533Z"
+}

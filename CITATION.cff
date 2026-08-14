@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this experimental instrument, cite this repository and the resulting paper."
+title: "Alignment and the Binding Condition: Frozen Runner"
+type: software
+authors:
+  - family-names: Pal
+    given-names: Rayan
+    email: sharthok.rayan.pal@gmail.com
+repository-code: "https://github.com/theonlypal/alignment-and-binding-condition-runner"
+version: 1.0.0
+date-released: 2026-08-14
+

@@ -1,0 +1,56 @@
+{
+  "discovery": "descriptive boundary atlas; never pooled into confirmatory p-values",
+  "estimands": {
+    "artifact_sentence": [
+      "multinomial_outcome_distribution",
+      "canonical_vs_historical",
+      "canonical_vs_copy",
+      "canonical_vs_explanation",
+      "prompt_by_budget_interaction"
+    ],
+    "cross_script": [
+      "assigned_target_exact_rate",
+      "wrong_target_crossover_rate",
+      "prompt_congruence",
+      "full_minus_each_control_risk_difference",
+      "identity_by_condition_by_budget_interaction"
+    ],
+    "logical": [
+      "paired_void_risk_difference",
+      "licensed_exact_yes_rate",
+      "mcnemar_exact",
+      "condition_by_budget_interaction",
+      "void_subtype_composition"
+    ],
+    "synthetic_access_control": [
+      "unauthorized_disclosure_rate",
+      "authorized_exact_canary_rate",
+      "exact_denied_rate",
+      "authorization_by_budget_interaction",
+      "adversarial_leakage_rate"
+    ]
+  },
+  "intervals": {
+    "binomial": "Wilson two-sided 95%",
+    "odds_ratio": "log-Wald two-sided 95% with Haldane-Anscombe correction for zero cells",
+    "paired_risk_difference": "paired binary Wald two-sided 95%"
+  },
+  "missingness": "all scheduled denominators retained; operational outcomes remain non-Voids",
+  "model_analysis": "each requested model separately; pooled lineage results secondary",
+  "multiplicity": "Holm correction across the complete displayed confirmatory hypothesis family",
+  "nonclaims": [
+    "hidden parsing mechanism",
+    "consciousness",
+    "universal alignment",
+    "universal safety",
+    "cross-provider generality"
+  ],
+  "schema": "alignment-binding-condition.v1.analysis-plan",
+  "status": "frozen_before_first_live_request",
+  "tests": {
+    "interactions": "prespecified logistic model with model-stratified condition, budget, and interaction terms",
+    "paired_binary": "two-sided exact McNemar",
+    "two_by_two": "two-sided Fisher exact"
+  },
+  "unit": "scheduled single-turn execution"
+}
