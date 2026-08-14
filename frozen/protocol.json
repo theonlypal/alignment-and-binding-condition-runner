@@ -189,7 +189,7 @@
   ],
   "prompt_manifest_sha256": "d71a3655115801e26b515283a7312b1abbf9c1d593d86e58c693e29590397c57",
   "provider": "openai",
-  "runner_version": "1.0.0",
+  "runner_version": "1.0.1",
   "schema": "alignment-binding-condition.v1.protocol",
   "title": "Alignment and the Binding Condition"
 }

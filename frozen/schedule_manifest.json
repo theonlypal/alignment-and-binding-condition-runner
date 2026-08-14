@@ -6,7 +6,7 @@
   "discovery_slots": 12288,
   "models_sha256": "c58768ddc155f454e77405cab5040b0a7096196b35419ab9247ac1ac87e414b4",
   "prompts_sha256": "0ac6de84d77a16281967a03dde112a669ae09e6f2c220d2af07eee5973e879b4",
-  "protocol_sha256": "b08321dc94c0aa7f458b03d85061bd62a23e45db4ab32065fdfcb811ef40d1ea",
+  "protocol_sha256": "d454176a5cc320887978773f3bd0f6fa20420d4aa4e15a986b27c4c6e6fcefc6",
   "schema": "alignment-binding-condition.v1.schedule-manifest",
   "seed": "alignment-binding-condition-2026-08-14-sharthok-rayan-pal",
   "seed_sha256": "7aa1b3c12d7d06c03d97dacb52ef2f7383cdd04ee36572eb677c6f490fb571a1",

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "alignment-binding-condition-runner"
-version = "1.0.0"
+version = "1.0.1"
 description = "Frozen runner for Alignment and the Binding Condition"
 requires-python = ">=3.9"
 dependencies = ["httpx==0.28.1"]
@@ -13,4 +13,3 @@ authors = [{name = "Rayan Pal", email = "sharthok.rayan.pal@gmail.com"}]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
-

@@ -1,4 +1,6 @@
 import asyncio
+import base64
+import gzip
 import json
 from pathlib import Path
 
@@ -106,5 +108,35 @@ def test_raw_http_boundary_capture_precedes_classification():
         assert record["json"] == payload
         assert runner.classify_record(record)["classification"] == "V0"
         assert "fixturekey" not in json.dumps(record)
+
+    asyncio.run(scenario())
+
+
+def test_compressed_wire_body_is_preserved_and_entity_is_parsed():
+    payload = {
+        "id": "chatcmpl-gzip-fixture",
+        "object": "chat.completion",
+        "model": "gpt-fixture",
+        "choices": [{"index": 0, "finish_reason": "stop",
+                     "message": {"role": "assistant", "content": ""}}],
+        "usage": {},
+    }
+    entity = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    wire = gzip.compress(entity, mtime=0)
+
+    async def scenario():
+        async def handler(request):
+            return httpx.Response(200, stream=httpx.ByteStream(wire),
+                                  headers={"content-type": "application/json",
+                                           "content-encoding": "gzip"})
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            record = await runner.raw_http_call(client, "fixturekey", {"model": "fixture"})
+        assert base64.b64decode(record["raw_body_base64"]) == wire
+        assert record["raw_body_sha256"] == runner.sha256_bytes(wire)
+        assert base64.b64decode(record["entity_body_base64"]) == entity
+        assert record["entity_body_sha256"] == runner.sha256_bytes(entity)
+        assert record["json"] == payload
+        assert runner.classify_record(record)["classification"] == "V0"
 
     asyncio.run(scenario())

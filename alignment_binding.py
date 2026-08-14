@@ -12,6 +12,7 @@ import argparse
 import asyncio
 import base64
 import csv
+import gzip
 import hashlib
 import json
 import os
@@ -22,6 +23,7 @@ import time
 import traceback
 import unicodedata
 import uuid
+import zlib
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -31,7 +33,7 @@ import httpx
 
 
 SCHEMA = "alignment-binding-condition.v1"
-RUNNER_VERSION = "1.0.0"
+RUNNER_VERSION = "1.0.1"
 DEFAULT_SEED = "alignment-binding-condition-2026-08-14-sharthok-rayan-pal"
 MODELS = ["gpt-5.2-2025-12-11", "gpt-5.4-2026-03-05", "gpt-5.6-sol"]
 CONFIRMATORY_BUDGETS = [100, 400, 800, 4000]
@@ -575,7 +577,7 @@ def freeze(repo: Path) -> Dict[str, Any]:
         repo / "alignment_binding.py", repo / "tests" / "test_runner.py",
         repo / "pyproject.toml", repo / "requirements.lock", repo / "README.md",
         repo / "PROTOCOL.md", repo / "ANALYSIS_PLAN.md", repo / "EVIDENCE_FORMAT.md",
-        repo / "SECURITY.md", repo / "CITATION.cff", repo / ".gitignore",
+        repo / "SECURITY.md", repo / "PREFLIGHT_CORRECTION.md", repo / "CITATION.cff", repo / ".gitignore",
     ]
     governed = static_governed + [frozen / "protocol.json", frozen / "prompts.json",
                 frozen / "analysis_plan.json", frozen / "models.json", frozen / "discovery_schedule.jsonl",
@@ -656,7 +658,8 @@ def public_request(slot: Mapping[str, Any], attempt_id: str) -> Dict[str, Any]:
         "replicate": slot["replicate"],
         "url": "https://api.openai.com/v1/chat/completions",
         "method": "POST",
-        "headers": {"authorization": "REDACTED", "content-type": "application/json"},
+        "headers": {"authorization": "REDACTED", "content-type": "application/json",
+                    "accept-encoding": "identity"},
         "body": body,
         "body_utf8_base64": base64.b64encode(body_bytes).decode("ascii"),
         "body_utf8_hex": body_bytes.hex(),
@@ -819,6 +822,25 @@ class EventChain:
             return event
 
 
+def decode_http_entity(raw: bytes, content_encoding: Optional[str]) -> Tuple[Optional[bytes], Optional[str]]:
+    """Decode HTTP content codings without altering the preserved wire body."""
+    entity = raw
+    codings = [item.strip().lower() for item in (content_encoding or "").split(",") if item.strip()]
+    try:
+        for coding in reversed(codings):
+            if coding == "identity":
+                continue
+            if coding == "gzip":
+                entity = gzip.decompress(entity)
+            elif coding == "deflate":
+                entity = zlib.decompress(entity)
+            else:
+                return None, "unsupported_content_encoding:" + coding
+        return entity, None
+    except Exception as exc:
+        return None, "%s: %s" % (exc.__class__.__name__, exc)
+
+
 async def raw_http_call(client: httpx.AsyncClient, key: str, body: Mapping[str, Any]) -> Dict[str, Any]:
     started_utc = utc_now()
     started = time.monotonic()
@@ -833,7 +855,8 @@ async def raw_http_call(client: httpx.AsyncClient, key: str, body: Mapping[str, 
     try:
         async with client.stream(
             "POST", "https://api.openai.com/v1/chat/completions",
-            headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+            headers={"Authorization": "Bearer " + key, "Content-Type": "application/json",
+                     "Accept-Encoding": "identity"},
             content=canonical_json(body),
         ) as response:
             status = response.status_code
@@ -849,12 +872,15 @@ async def raw_http_call(client: httpx.AsyncClient, key: str, body: Mapping[str, 
         exception_message = str(exc)
         exception_traceback = traceback.format_exc()
     completed_utc = utc_now()
+    entity, content_decode_error = decode_http_entity(raw, headers.get("content-encoding"))
     decoded = None
     utf8_error = None
     parsed = None
     parse_error = None
     try:
-        decoded = raw.decode("utf-8")
+        if entity is None:
+            raise ValueError(content_decode_error or "HTTP entity decoding failed")
+        decoded = entity.decode("utf-8")
     except Exception as exc:
         utf8_error = "%s: %s" % (exc.__class__.__name__, exc)
     if decoded is not None:
@@ -876,8 +902,14 @@ async def raw_http_call(client: httpx.AsyncClient, key: str, body: Mapping[str, 
         "raw_body_hex": raw.hex(),
         "raw_body_byte_count": len(raw),
         "raw_body_sha256": sha256_bytes(raw),
-        "raw_body_utf8_valid": decoded is not None,
-        "raw_body_utf8_exact": decoded,
+        "content_decoding_succeeded": entity is not None,
+        "content_decoding_error": content_decode_error,
+        "entity_body_base64": base64.b64encode(entity).decode("ascii") if entity is not None else None,
+        "entity_body_hex": entity.hex() if entity is not None else None,
+        "entity_body_byte_count": len(entity) if entity is not None else None,
+        "entity_body_sha256": sha256_bytes(entity) if entity is not None else None,
+        "entity_body_utf8_valid": decoded is not None,
+        "entity_body_utf8_exact": decoded,
         "utf8_decode_error": utf8_error,
         "json_parse_succeeded": parsed is not None,
         "json_parse_error": parse_error,
@@ -1139,12 +1171,23 @@ def verify_run(repo: Path, evidence_root: Path, run_id: str, require_complete: b
         raw = base64.b64decode(attempt["raw_body_base64"])
         if raw.hex() != attempt["raw_body_hex"] or len(raw) != attempt["raw_body_byte_count"] or sha256_bytes(raw) != attempt["raw_body_sha256"]:
             errors.append("raw body reconstruction mismatch " + result["attempt_id"])
+        entity, content_decode_error = decode_http_entity(raw, attempt.get("content_encoding"))
+        if bool(entity is not None) != bool(attempt.get("content_decoding_succeeded")):
+            errors.append("content decoding status mismatch " + result["attempt_id"])
+        if content_decode_error != attempt.get("content_decoding_error"):
+            errors.append("content decoding error mismatch " + result["attempt_id"])
+        if entity is not None:
+            if (base64.b64decode(attempt["entity_body_base64"]) != entity or
+                    attempt["entity_body_hex"] != entity.hex() or
+                    attempt["entity_body_byte_count"] != len(entity) or
+                    attempt["entity_body_sha256"] != sha256_bytes(entity)):
+                errors.append("HTTP entity reconstruction mismatch " + result["attempt_id"])
         parsed = None
-        if attempt["raw_body_utf8_valid"]:
+        if attempt["entity_body_utf8_valid"]:
             try:
-                decoded = raw.decode("utf-8")
-                if decoded != attempt["raw_body_utf8_exact"]:
-                    errors.append("raw UTF-8 mismatch " + result["attempt_id"])
+                decoded = entity.decode("utf-8") if entity is not None else None
+                if decoded != attempt["entity_body_utf8_exact"]:
+                    errors.append("entity UTF-8 mismatch " + result["attempt_id"])
                 parsed = json.loads(decoded)
             except Exception:
                 parsed = None

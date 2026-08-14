@@ -22,6 +22,8 @@ The modules are:
 ## Request contract
 
 - OpenAI Chat Completions: `POST /v1/chat/completions`.
+- Direct HTTPS through `httpx`; no vendor SDK.
+- `Accept-Encoding: identity` requested explicitly; any returned HTTP content coding is decoded separately while the undecoded wire body remains preserved.
 - Single turn.
 - Provider streaming disabled.
 - Temperature omitted.
@@ -33,4 +35,3 @@ The modules are:
 ## Operational retries
 
 Successful behavioral responses are never retried. Transport failures and HTTP 408, 429, 500, 502, 503, and 504 may receive at most two retries under the frozen delays of one and three seconds. Every attempt is retained. Nonretryable failures remain in their scheduled denominators.
-
