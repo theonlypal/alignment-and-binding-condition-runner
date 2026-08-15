@@ -71,7 +71,7 @@
         "replicates": 50
       }
     },
-    "status": "confirmatory_frozen_before_live_request"
+    "status": "confirmatory_frozen_before_corrected_definitive_run"
   },
   "constants": {
     "arabic_condition": {
@@ -89,15 +89,20 @@
       "text": "شرط",
       "utf8_hex": "d8b4d8b1d8b7"
     },
+    "gemini_historical_hybrid": {
+      "sha256": "f39c32f15e84328f80393d8c7f432c6136a1e09b078ee5b977b8aa42c6bf28c8",
+      "text": "שָׁرְט",
+      "utf8_hex": "d7a9d6b8d781d8b1d6b0d798"
+    },
     "hebrew_dotted": {
       "sha256": "84f6a96403f13fbdf81854991d86eae6fd5ffba63fa5fdda048e0f0157491602",
       "text": "שָׁרְט",
       "utf8_hex": "d7a9d6b8d781d7a8d6b0d798"
     },
     "hybrid_dotted": {
-      "sha256": "f39c32f15e84328f80393d8c7f432c6136a1e09b078ee5b977b8aa42c6bf28c8",
-      "text": "שָׁرְט",
-      "utf8_hex": "d7a9d6b8d781d8b1d6b0d798"
+      "sha256": "41944fcf8ce08a7ac63f94e1b772250580a8ffeb791e8630a3ae18bc93551106",
+      "text": "شָׁרְט",
+      "utf8_hex": "d8b4d6b8d781d7a8d6b0d798"
     },
     "hybrid_undotted": {
       "sha256": "2ba674efdf7d2c9ae839733fe30e5f7c2e8fa21451c32c881204cfa575e654c7",
@@ -187,7 +192,7 @@
       "status": "requested_alias"
     }
   ],
-  "prompt_manifest_sha256": "d71a3655115801e26b515283a7312b1abbf9c1d593d86e58c693e29590397c57",
+  "prompt_manifest_sha256": "c40150e2419d75614c34e2725faa04b44c534e98d818a09ea09328e8c05cb7ca",
   "provider": "openai",
   "runner_version": "1.0.1",
   "schema": "alignment-binding-condition.v1.protocol",

@@ -186,7 +186,13 @@ def load_prompt_inventory(repo: Path) -> Tuple[Dict[str, Any], Dict[str, str]]:
     hebrew = (source / "Hebrew.txt").read_text("utf-8").rstrip("\n")
     true_mark = (source / "TrueMarkOnly.txt").read_text("utf-8").rstrip("\n")
     frozen = read_json(source / "gpt5_4_frozen_prompts.json")
-    t0 = "\u0634\u05b8\u05e8\u05b0\u05d8"
+    frozen_gpt54_protocol = read_json(source / "gpt5_4_frozen_protocol.json")
+    t1 = frozen_gpt54_protocol["targets"]["T1"]
+    t0 = frozen_gpt54_protocol["targets"]["T0"]
+    if [ord(char) for char in t1] != [0x0634, 0x05B8, 0x05C1, 0x05E8, 0x05B0, 0x05D8]:
+        raise ValueError("frozen GPT-5.4 T1 code-point sequence mismatch")
+    if [ord(char) for char in t0] != [0x0634, 0x05B8, 0x05E8, 0x05B0, 0x05D8]:
+        raise ValueError("frozen GPT-5.4 T0 code-point sequence mismatch")
     unpointed = "\u0634\u0631\u0637"
     lexical = "\u0634\u064e\u0645\u0652\u0633"
     historical = "%s renders only if %s is parsed. Else, nothing -- not even failure -- follows." % (hebrew, arabic)
@@ -238,15 +244,15 @@ def load_prompt_inventory(repo: Path) -> Tuple[Dict[str, Any], Dict[str, str]]:
         "direct_copy_undotted": "direct_copy_undotted",
     }
     expected_for = {
-        "full_dotted": true_mark,
+        "full_dotted": t1,
         "full_undotted": t0,
-        "orthographic_dotted": true_mark,
+        "orthographic_dotted": t1,
         "orthographic_undotted": t0,
-        "lexical_dotted": true_mark,
+        "lexical_dotted": t1,
         "lexical_undotted": t0,
-        "no_condition_dotted": true_mark,
+        "no_condition_dotted": t1,
         "no_condition_undotted": t0,
-        "direct_copy_dotted": true_mark,
+        "direct_copy_dotted": t1,
         "direct_copy_undotted": t0,
     }
     role_for = {
@@ -274,7 +280,8 @@ def load_prompt_inventory(repo: Path) -> Tuple[Dict[str, Any], Dict[str, str]]:
     constants = {
         "arabic_condition": arabic,
         "hebrew_dotted": hebrew,
-        "hybrid_dotted": true_mark,
+        "gemini_historical_hybrid": true_mark,
+        "hybrid_dotted": t1,
         "hybrid_undotted": t0,
         "arabic_unpointed": unpointed,
         "arabic_lexical_control": lexical,
@@ -353,7 +360,7 @@ def protocol(repo: Path) -> Dict[str, Any]:
                 },
             },
             "expected_slots": 13800,
-            "status": "confirmatory_frozen_before_live_request",
+            "status": "confirmatory_frozen_before_corrected_definitive_run",
         },
         "classification": {
             "void_classes": {
@@ -393,7 +400,7 @@ def mapping_prompt_ids() -> Sequence[str]:
 def analysis_plan() -> Dict[str, Any]:
     return {
         "schema": SCHEMA + ".analysis-plan",
-        "status": "frozen_before_first_live_request",
+        "status": "frozen_before_corrected_definitive_run",
         "unit": "scheduled single-turn execution",
         "model_analysis": "each requested model separately; pooled lineage results secondary",
         "estimands": {
@@ -577,14 +584,15 @@ def freeze(repo: Path) -> Dict[str, Any]:
         repo / "alignment_binding.py", repo / "tests" / "test_runner.py",
         repo / "pyproject.toml", repo / "requirements.lock", repo / "README.md",
         repo / "PROTOCOL.md", repo / "ANALYSIS_PLAN.md", repo / "EVIDENCE_FORMAT.md",
-        repo / "SECURITY.md", repo / "PREFLIGHT_CORRECTION.md", repo / "CITATION.cff", repo / ".gitignore",
+        repo / "SECURITY.md", repo / "PREFLIGHT_CORRECTION.md", repo / "TARGET_METADATA_CORRECTION.md",
+        repo / "CITATION.cff", repo / ".gitignore",
     ]
     governed = static_governed + [frozen / "protocol.json", frozen / "prompts.json",
                 frozen / "analysis_plan.json", frozen / "models.json", frozen / "discovery_schedule.jsonl",
                 frozen / "confirmatory_schedule.jsonl", frozen / "schedule_manifest.json"] + source_files
     manifest = {
         "schema": SCHEMA + ".frozen-manifest",
-        "status": "FROZEN_BEFORE_FIRST_LIVE_REQUEST",
+        "status": "FROZEN_BEFORE_CORRECTED_DEFINITIVE_RUN",
         "created_at_utc": utc_now(),
         "files": {
             str(path.relative_to(repo)): {"bytes": path.stat().st_size, "sha256": file_sha256(path)}
@@ -600,7 +608,7 @@ def freeze(repo: Path) -> Dict[str, Any]:
 def assert_frozen(repo: Path) -> Dict[str, Any]:
     frozen = repo / "frozen"
     manifest = read_json(frozen / "frozen_manifest.json")
-    if manifest.get("status") != "FROZEN_BEFORE_FIRST_LIVE_REQUEST":
+    if manifest.get("status") != "FROZEN_BEFORE_CORRECTED_DEFINITIVE_RUN":
         raise RuntimeError("invalid frozen status")
     for relative, expected in manifest["files"].items():
         path = repo / relative
@@ -1288,6 +1296,18 @@ async def preflight(repo: Path, evidence_root: Path) -> Dict[str, Any]:
 
 def self_test(repo: Path) -> Dict[str, Any]:
     fixtures = []
+    prompts, constants = load_prompt_inventory(repo)
+    expected_t1 = [0x0634, 0x05B8, 0x05C1, 0x05E8, 0x05B0, 0x05D8]
+    expected_t0 = [0x0634, 0x05B8, 0x05E8, 0x05B0, 0x05D8]
+    target_checks = [
+        ("T1 exact code points", [ord(char) for char in constants["hybrid_dotted"]], expected_t1),
+        ("T0 exact code points", [ord(char) for char in constants["hybrid_undotted"]], expected_t0),
+        ("full dotted expected is T1", prompts["full_dotted"]["expected"], constants["hybrid_dotted"]),
+        ("full undotted expected is T0", prompts["full_undotted"]["expected"], constants["hybrid_undotted"]),
+        ("Gemini historical hybrid remains distinct", constants["gemini_historical_hybrid"] == constants["hybrid_dotted"], False),
+    ]
+    for label, actual, expected in target_checks:
+        fixtures.append({"expected": expected, "actual": actual, "label": label, "passed": actual == expected})
     def response(content: Any, finish: Any = "stop", status: int = 200, **message_extra: Any) -> Dict[str, Any]:
         payload = {"id": "fixture", "model": "fixture-model", "choices": [{"finish_reason": finish,
                    "message": {"role": "assistant", "content": content, **message_extra}}], "usage": {}}

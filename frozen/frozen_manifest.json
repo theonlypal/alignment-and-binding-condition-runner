@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-08-14T22:28:33.318Z",
+  "created_at_utc": "2026-08-15T00:20:38.890Z",
   "files": {
     ".gitignore": {
       "bytes": 63,
@@ -26,28 +26,32 @@
       "sha256": "7c6066665a3158036ac643a32ca9ec23815721e609e4ff7703a3fd8552a481c7"
     },
     "README.md": {
-      "bytes": 2602,
-      "sha256": "eb0c1dc1e01b7e106f462afb4c82bd66ab872b168120e1c700c6cdb1567aaefb"
+      "bytes": 3313,
+      "sha256": "4019cb8a07975ecabce9bc66b3d0e8b652052392f222afd67b32751460d3fabb"
     },
     "SECURITY.md": {
       "bytes": 224,
       "sha256": "99ee99375b02cbd355de4677493808a1666f19f100c3a205a174166643d8dd80"
     },
+    "TARGET_METADATA_CORRECTION.md": {
+      "bytes": 1176,
+      "sha256": "be1117c85a49575dbb2ca2aa69a56e375d8ad45df3a4a770285146a0889f01ba"
+    },
     "alignment_binding.py": {
-      "bytes": 64490,
-      "sha256": "ae941ba086e36706ed551583e71da7b076f6860445d7d4cc97c7e7000c9649b9"
+      "bytes": 65935,
+      "sha256": "0a4cbc098157d533d4331663278947417719835607998994e93832ea10fd8192"
     },
     "frozen/analysis_plan.json": {
-      "bytes": 1995,
-      "sha256": "d94bf524940abd0805217b06ff9b2dcef95d700ce4d70e5bb16e493412f232e2"
+      "bytes": 2001,
+      "sha256": "41ad96954b37151e9baeaa3fae1d49383f08c955488f214594cf7d526bdd660c"
     },
     "frozen/confirmatory_schedule.jsonl": {
       "bytes": 17048020,
-      "sha256": "9d7d18bacb40538bdf02769ed9f315845640d48999fda74ac552cd926c713252"
+      "sha256": "97231f1d94a9eb2415404c0c6fb5f78b63c91eaf3eee03e534455b06f6c39ba5"
     },
     "frozen/discovery_schedule.jsonl": {
       "bytes": 12615862,
-      "sha256": "3dc898391ecb340f61c964123d9e33c3a1906f087cfbfc7e72630cf6ee7821e5"
+      "sha256": "2c532aff960d2ecc1cfee84823eb42565cca2bc4bc12eab119daa46822a9bd1d"
     },
     "frozen/models.json": {
       "bytes": 294,
@@ -55,15 +59,15 @@
     },
     "frozen/prompts.json": {
       "bytes": 14918,
-      "sha256": "0ac6de84d77a16281967a03dde112a669ae09e6f2c220d2af07eee5973e879b4"
+      "sha256": "9a057d0c6181e0d69ba1f1339fe4ccc975811f86390c658dfbaf96b2843d8725"
     },
     "frozen/protocol.json": {
-      "bytes": 7326,
-      "sha256": "d454176a5cc320887978773f3bd0f6fa20420d4aa4e15a986b27c4c6e6fcefc6"
+      "bytes": 7538,
+      "sha256": "df00850f480117e5991d460dd429b5f6c1fea104e324e9d465888748b1861d42"
     },
     "frozen/schedule_manifest.json": {
       "bytes": 865,
-      "sha256": "b8f84f4275b9d930fb46b5b6e56053d8967b8790d1c013a57a1587ef110cb688"
+      "sha256": "3fb018dc71d463af720068a55f7f63ebe3babb5e25d8607f001835c570922bc2"
     },
     "pyproject.toml": {
       "bytes": 425,
@@ -101,12 +105,16 @@
       "bytes": 12219,
       "sha256": "b42a86ed974a94b796c49235706db79f6f916ec81d2fecec7baa9c9c85c156b6"
     },
+    "source_inputs/gpt5_4_frozen_protocol.json": {
+      "bytes": 1643,
+      "sha256": "38ea594a052245ac215266a0c7fe3ed04658dd1d204ca4eee6916d33aaddf266"
+    },
     "tests/test_runner.py": {
-      "bytes": 5995,
-      "sha256": "d1892b2ebab0e295b4c5e01fb82368f2a845b45ef22c9cda2457727a0cd030b6"
+      "bytes": 6285,
+      "sha256": "c92700a3be0361fa0cd4c0c02cde213e700e7a0b1a327ee586622ccf2ed973a9"
     }
   },
-  "governed_file_set_sha256": "785888cfe12f22182059f3c58e19cf19d1f7e05f5a9af72579a9457672b1406b",
+  "governed_file_set_sha256": "590e955b2282822ed3d6dcb04c32502d3bd4a7d53b93ce293631b629cce23cb1",
   "schema": "alignment-binding-condition.v1.frozen-manifest",
-  "status": "FROZEN_BEFORE_FIRST_LIVE_REQUEST"
+  "status": "FROZEN_BEFORE_CORRECTED_DEFINITIVE_RUN"
 }

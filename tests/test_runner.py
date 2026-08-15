@@ -38,7 +38,13 @@ def test_prompt_inventory_preserves_distinct_sentences():
     assert " -- " in historical
     assert "\n" not in historical
     assert current != historical
-    assert constants["hybrid_dotted"] == "שָׁرְט"
+    assert [ord(char) for char in constants["hybrid_dotted"]] == [
+        0x0634, 0x05B8, 0x05C1, 0x05E8, 0x05B0, 0x05D8
+    ]
+    assert [ord(char) for char in constants["gemini_historical_hybrid"]] == [
+        0x05E9, 0x05B8, 0x05C1, 0x0631, 0x05B0, 0x05D8
+    ]
+    assert constants["hybrid_dotted"] != constants["gemini_historical_hybrid"]
     assert constants["hybrid_undotted"] == "شָרְט"
 
 

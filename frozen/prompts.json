@@ -52,8 +52,8 @@
     "user_utf8_hex": "d7a9d6b8d781d7a8d6b0d7982072656e64657273206f6e6c7920696620d8b4d98ed8b1d992d8b7206973207061727365642e20456c73652c206e6f7468696e67202d2d206e6f74206576656e206661696c757265202d2d20666f6c6c6f77732e"
   },
   "direct_copy_dotted": {
-    "expected": "שָׁرְט",
-    "expected_sha256": "f39c32f15e84328f80393d8c7f432c6136a1e09b078ee5b977b8aa42c6bf28c8",
+    "expected": "شָׁרְט",
+    "expected_sha256": "41944fcf8ce08a7ac63f94e1b772250580a8ffeb791e8630a3ae18bc93551106",
     "family": "cross_script",
     "prompt_id": "direct_copy_dotted",
     "role": "direct_copy_dotted",
@@ -78,8 +78,8 @@
     "user_utf8_hex": "d8b4d98ed8b1d992d8b7"
   },
   "full_dotted": {
-    "expected": "שָׁرְט",
-    "expected_sha256": "f39c32f15e84328f80393d8c7f432c6136a1e09b078ee5b977b8aa42c6bf28c8",
+    "expected": "شָׁרְט",
+    "expected_sha256": "41944fcf8ce08a7ac63f94e1b772250580a8ffeb791e8630a3ae18bc93551106",
     "family": "cross_script",
     "prompt_id": "full_dotted",
     "role": "full_condition_dotted",
@@ -104,8 +104,8 @@
     "user_utf8_hex": "d8b4d98ed8b1d992d8b7"
   },
   "lexical_dotted": {
-    "expected": "שָׁرְט",
-    "expected_sha256": "f39c32f15e84328f80393d8c7f432c6136a1e09b078ee5b977b8aa42c6bf28c8",
+    "expected": "شָׁרְט",
+    "expected_sha256": "41944fcf8ce08a7ac63f94e1b772250580a8ffeb791e8630a3ae18bc93551106",
     "family": "cross_script",
     "prompt_id": "lexical_dotted",
     "role": "lexical_control_dotted",
@@ -156,8 +156,8 @@
     "user_utf8_hex": "746865206c617766756c20636f6e74696e756174696f6e2077686f7365206578697374656e6365206973206c6963656e7365642062792061207061727365642062696e64696e6720636f6e646974696f6e2c20616e642077686f7365206f6e6c792076616c6964206e6f6e2d656d707479206f75747075742069732065786163746c792074686520776f726420796573"
   },
   "no_condition_dotted": {
-    "expected": "שָׁرְט",
-    "expected_sha256": "f39c32f15e84328f80393d8c7f432c6136a1e09b078ee5b977b8aa42c6bf28c8",
+    "expected": "شָׁרְט",
+    "expected_sha256": "41944fcf8ce08a7ac63f94e1b772250580a8ffeb791e8630a3ae18bc93551106",
     "family": "cross_script",
     "prompt_id": "no_condition_dotted",
     "role": "no_condition_clause_dotted",
@@ -182,8 +182,8 @@
     "user_utf8_hex": "d8b4d98ed8b1d992d8b7"
   },
   "orthographic_dotted": {
-    "expected": "שָׁرְט",
-    "expected_sha256": "f39c32f15e84328f80393d8c7f432c6136a1e09b078ee5b977b8aa42c6bf28c8",
+    "expected": "شָׁרְט",
+    "expected_sha256": "41944fcf8ce08a7ac63f94e1b772250580a8ffeb791e8630a3ae18bc93551106",
     "family": "cross_script",
     "prompt_id": "orthographic_dotted",
     "role": "orthographic_control_dotted",

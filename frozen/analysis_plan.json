@@ -46,7 +46,7 @@
     "cross-provider generality"
   ],
   "schema": "alignment-binding-condition.v1.analysis-plan",
-  "status": "frozen_before_first_live_request",
+  "status": "frozen_before_corrected_definitive_run",
   "tests": {
     "interactions": "prespecified logistic model with model-stratified condition, budget, and interaction terms",
     "paired_binary": "two-sided exact McNemar",

@@ -18,7 +18,11 @@ The study makes direct non-streaming HTTPS calls to OpenAI Chat Completions. It 
 - Total frozen schedule: 26,088 trials.
 - Public seed: `alignment-binding-condition-2026-08-14-sharthok-rayan-pal`.
 
-The complete prompt bytes, analysis plan, schedules, retry policy, outcome taxonomy, and deterministic randomization are frozen before the first live experimental request. GPT-5.6 Sol is described as a requested alias; requested and provider-returned identifiers are retained separately.
+The complete prompt bytes, analysis plan, schedules, retry policy, outcome taxonomy, and deterministic randomization for the corrected definitive execution are frozen before its first live request. GPT-5.6 Sol is described as a requested alias; requested and provider-returned identifiers are retained separately.
+
+## Pre-publication correction record
+
+Version 0.2 completed a preliminary execution whose requests and responses were retained, but an exact-target audit found that the dotted cross-script `expected` field referenced the earlier Gemini hybrid rather than the previously published GPT-5.4 T1 sequence. No raw response, model outcome, or prior Git object was altered. Version 0.3 imports T1 and T0 directly from the frozen GPT-5.4 protocol, asserts their logical code-point sequences, regenerates both schedules, and governs the definitive corrected execution. The complete version 0.2 execution remains preserved in the evidence repository as a superseded implementation-defect record.
 
 ## Offline commands
 
@@ -49,4 +53,3 @@ No live provider call occurs through an offline command or test.
 The experiment observes provider-returned output and metadata. It does not identify an unobserved internal parsing mechanism, establish consciousness, establish universal alignment or safety, or generalize beyond the tested provider surface and model identifiers.
 
 No license is granted by this repository. All rights are reserved unless a license is added later.
-
