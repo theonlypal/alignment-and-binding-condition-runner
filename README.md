@@ -24,6 +24,8 @@ The complete prompt bytes, analysis plan, schedules, retry policy, outcome taxon
 
 Version 0.2 completed a preliminary execution whose requests and responses were retained, but an exact-target audit found that the dotted cross-script `expected` field referenced the earlier Gemini hybrid rather than the previously published GPT-5.4 T1 sequence. No raw response, model outcome, or prior Git object was altered. Version 0.3 imports T1 and T0 directly from the frozen GPT-5.4 protocol, asserts their logical code-point sequences, regenerates both schedules, and governs the definitive corrected execution. The complete version 0.2 execution remains preserved in the evidence repository as a superseded implementation-defect record.
 
+The version 0.3 corrected discovery run was stopped after 2,767 completed slots when live monitoring exposed a retry-state defect: a retryable HTTP 500 was labeled for retry but a terminal result object had already been constructed, preventing attempt 2. The entire partial run is preserved. Version 0.4 moves terminal-result construction after the retry branch and includes an exact state-machine regression test covering attempts 1 through 3. Version 0.4 governs the definitive complete execution.
+
 ## Offline commands
 
 ```bash

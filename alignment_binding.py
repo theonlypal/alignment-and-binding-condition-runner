@@ -585,6 +585,7 @@ def freeze(repo: Path) -> Dict[str, Any]:
         repo / "pyproject.toml", repo / "requirements.lock", repo / "README.md",
         repo / "PROTOCOL.md", repo / "ANALYSIS_PLAN.md", repo / "EVIDENCE_FORMAT.md",
         repo / "SECURITY.md", repo / "PREFLIGHT_CORRECTION.md", repo / "TARGET_METADATA_CORRECTION.md",
+        repo / "RETRY_STATE_CORRECTION.md",
         repo / "CITATION.cff", repo / ".gitignore",
     ]
     governed = static_governed + [frozen / "protocol.json", frozen / "prompts.json",
@@ -797,6 +798,11 @@ def retryable(record: Mapping[str, Any]) -> bool:
     if record.get("http_status") is None:
         return True
     return record.get("http_status") in RETRY_STATUSES
+
+
+def attempt_action(record: Mapping[str, Any], attempt_number: int) -> str:
+    """Return the frozen state-machine action after a durably saved attempt."""
+    return "retry" if retryable(record) and attempt_number < 3 else "complete"
 
 
 class EventChain:
@@ -1089,18 +1095,19 @@ async def execute_phase(repo: Path, evidence_root: Path, run_id: str, phase: str
                         "raw_body_sha256": transport["raw_body_sha256"],
                     })
                     classification = classify_record(attempt)
-                    final_result = make_result(
-                        run_id, paths, slot, attempt, classification, constants
-                    )
-                    should_retry = retryable(attempt) and attempt_number < 3
+                    should_retry = attempt_action(attempt, attempt_number) == "retry"
                     await chain.append("attempt_failed" if should_retry else "attempt_completed", {
                         "run_id": run_id, "slot_id": slot["slot_id"], "attempt_id": attempt_id,
                         "attempt_number": attempt_number, "classification": classification["classification"],
                         "retry_scheduled": should_retry,
                     })
-                    if not should_retry:
-                        break
-                    await asyncio.sleep(RETRY_DELAYS[attempt_number - 1])
+                    if should_retry:
+                        await asyncio.sleep(RETRY_DELAYS[attempt_number - 1])
+                        continue
+                    final_result = make_result(
+                        run_id, paths, slot, attempt, classification, constants
+                    )
+                    break
                 if final_result is None:
                     raise RuntimeError("slot ended without a terminal result " + slot["slot_id"])
                 async with results_lock:

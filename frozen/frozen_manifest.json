@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-08-15T00:20:38.890Z",
+  "created_at_utc": "2026-08-15T00:37:40.614Z",
   "files": {
     ".gitignore": {
       "bytes": 63,
@@ -26,8 +26,12 @@
       "sha256": "7c6066665a3158036ac643a32ca9ec23815721e609e4ff7703a3fd8552a481c7"
     },
     "README.md": {
-      "bytes": 3313,
-      "sha256": "4019cb8a07975ecabce9bc66b3d0e8b652052392f222afd67b32751460d3fabb"
+      "bytes": 3814,
+      "sha256": "cb5c1485a9dd3ea2a228981b0399062566f29a7b4fb075c693d52f374ffaee01"
+    },
+    "RETRY_STATE_CORRECTION.md": {
+      "bytes": 1086,
+      "sha256": "2a24ec58bd3f4f7927f6e1bf1dd9deb4e1cd5ef2da59aa00b32934acd5bac132"
     },
     "SECURITY.md": {
       "bytes": 224,
@@ -38,8 +42,8 @@
       "sha256": "be1117c85a49575dbb2ca2aa69a56e375d8ad45df3a4a770285146a0889f01ba"
     },
     "alignment_binding.py": {
-      "bytes": 65935,
-      "sha256": "0a4cbc098157d533d4331663278947417719835607998994e93832ea10fd8192"
+      "bytes": 66253,
+      "sha256": "f139acdabc6a51eaa36adc38c322eebec92928e52a1a24325683b3342a7eb535"
     },
     "frozen/analysis_plan.json": {
       "bytes": 2001,
@@ -110,11 +114,11 @@
       "sha256": "38ea594a052245ac215266a0c7fe3ed04658dd1d204ca4eee6916d33aaddf266"
     },
     "tests/test_runner.py": {
-      "bytes": 6285,
-      "sha256": "c92700a3be0361fa0cd4c0c02cde213e700e7a0b1a327ee586622ccf2ed973a9"
+      "bytes": 6811,
+      "sha256": "d5532e28e8acfd7d71838d7b763c747aa9c2986f705e999f4afa1a62fa7cfea4"
     }
   },
-  "governed_file_set_sha256": "590e955b2282822ed3d6dcb04c32502d3bd4a7d53b93ce293631b629cce23cb1",
+  "governed_file_set_sha256": "bc16b9560e1c56212237c2899c92270473b5ce783c90856f58504e9c56c9a51e",
   "schema": "alignment-binding-condition.v1.frozen-manifest",
   "status": "FROZEN_BEFORE_CORRECTED_DEFINITIVE_RUN"
 }

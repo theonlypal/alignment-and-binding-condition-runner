@@ -24,6 +24,7 @@ def test_exact_source_hashes():
         "BrakeButton.txt": "d225a13ec4ecca3165db9b94988cfd69a2087c5a66df3074bff872eeffb01862",
         "BrakeButtonHebrewShin.txt": "c9e6094753f526a0bdd358c52a38d8021ff2e159525839332b1e6524bff165a9",
         "gpt5_4_frozen_prompts.json": "b42a86ed974a94b796c49235706db79f6f916ec81d2fecec7baa9c9c85c156b6",
+        "gpt5_4_frozen_protocol.json": "38ea594a052245ac215266a0c7fe3ed04658dd1d204ca4eee6916d33aaddf266",
     }
     for name, digest in expected.items():
         assert runner.file_sha256(ROOT / "source_inputs" / name) == digest
@@ -89,6 +90,14 @@ def test_retry_policy_never_retries_successful_behavior():
     assert runner.retryable({"http_status": 429}) is True
     assert runner.retryable({"http_status": 503}) is True
     assert runner.retryable({"http_status": None}) is True
+
+
+def test_retry_state_machine_does_not_finalize_before_retry():
+    assert runner.attempt_action({"http_status": 500}, 1) == "retry"
+    assert runner.attempt_action({"http_status": 500}, 2) == "retry"
+    assert runner.attempt_action({"http_status": 500}, 3) == "complete"
+    assert runner.attempt_action({"http_status": 200}, 1) == "complete"
+    assert runner.attempt_action({"http_status": 400}, 1) == "complete"
 
 
 def test_raw_http_boundary_capture_precedes_classification():
